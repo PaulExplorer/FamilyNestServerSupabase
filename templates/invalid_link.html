@@ -7,11 +7,15 @@
       name="description"
       content="The invitation link you used is invalid or has expired. Please request a new link or go back to the home page."
     />
-
     <title data-t="INVALID_LINK_PAGE.TITLE">Invalid Link - FamilyNest</title>
     <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/static/styles/invalid_link.css" />
-
     <script defer src="/static/scripts/translation.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -21,7 +25,6 @@
   </head>
   <body>
     <div class="error-container">
-      <div class="error-icon">⚠️</div>
       <h1 data-t="INVALID_LINK_PAGE.ERROR_TITLE">Oops !</h1>
       <p data-t="INVALID_LINK_PAGE.INVALID_LINK">{{message}}</p>
       <a

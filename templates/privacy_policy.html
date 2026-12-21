@@ -12,7 +12,13 @@
       Privacy Policy - FamilyNest
     </title>
     <link rel="icon" href="/favicon.ico" />
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="/static/styles/legal_text.css" />
     <script defer src="/static/scripts/translation.js"></script>
     <script>
@@ -24,6 +30,7 @@
   <body>
     <div class="container">
       <div class="header">
+        <p class="brand-link"><a href="/">FamilyNest</a></p>
         <h1 data-t="PRIVACY_POLICY_PAGE.PAGE_TITLE">Privacy Policy</h1>
         <p class="intro" data-t="PRIVACY_POLICY_PAGE.INTRO">
           We are committed to protecting the privacy of our users. This privacy
@@ -37,16 +44,11 @@
             1. Data Collected
           </h2>
 
-          <div class="data-protection">
-            <div class="data-icon">🔒</div>
-            <div>
-              <p data-t="PRIVACY_POLICY_PAGE.DATA_COLLECTED_CONTENT">
-                This site does not collect any personal data. If we use tools
-                like Google Analytics, the data collected is anonymous and used
-                only for statistical purposes.
-              </p>
-            </div>
-          </div>
+          <p data-t="PRIVACY_POLICY_PAGE.DATA_COLLECTED_CONTENT">
+            This site does not collect any personal data. If we use tools like
+            Google Analytics, the data collected is anonymous and used only for
+            statistical purposes.
+          </p>
 
           <div class="privacy-guarantee">
             <p data-t="PRIVACY_POLICY_PAGE.PRIVACY_GUARANTEE">
@@ -84,8 +86,7 @@
             <p>
               <strong data-t="PRIVACY_POLICY_PAGE.CONTACT_EMAIL_LABEL"
                 >Email:</strong
-              >
-              {{support_email}}
+              ><span> </span>{{support_email}}
             </p>
             <a
               href="mailto:{{support_email}}"
