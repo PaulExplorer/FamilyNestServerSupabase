@@ -212,7 +212,8 @@
       "CTA_VIEW_CODE": "View Code",
       "DEMO_HINT": "Demo is right next door →",
       "FULLSCREEN_TITLE": "Fullscreen",
-      "FULLSCREEN_EXIT": "Exit Fullscreen"
+      "FULLSCREEN_EXIT": "Exit Fullscreen",
+      "OPEN_IN_NEW_TAB": "Open in new tab"
     },
     "CONTEXT": {
       "TITLE": "An Open Source and Collaborative Project",
@@ -284,6 +285,8 @@
   },
   "LOGIN_PAGE": {
     "TITLE": "Login / Signup - FamilyNest",
+    "SHOW_PASSWORD": "Show",
+    "HIDE_PASSWORD": "Hide",
     "ILLUSTRATION": {
       "TITLE": "Manage your family tree",
       "SUBTITLE": "Organize, visualize, and share your family trees in a collaborative environment.",

@@ -7,11 +7,15 @@
       name="description"
       content="Manage your FamilyNest account: change password, update profile, or delete your account."
     />
-
     <title data-t="ACCOUNT_PAGE.TITLE">My Account - FamilyNest</title>
     <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/static/styles/account.css" />
-
     <script defer src="/static/scripts/translation.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -33,19 +37,19 @@
       </div>
       {% endif %}
 
-      <div class="info-section">
+      <section class="info-section">
         <h2 data-t="ACCOUNT_PAGE.INFO_SECTION.TITLE">My Information</h2>
         <p>
-          <strong data-t="ACCOUNT_PAGE.INFO_SECTION.EMAIL">Email:</strong>
-          {{ user.email }}
+          <strong data-t="ACCOUNT_PAGE.INFO_SECTION.EMAIL">Email:</strong
+          ><span> </span>{{ user.email }}
         </p>
         <p>
-          <strong data-t="ACCOUNT_PAGE.INFO_SECTION.USERNAME">Username:</strong>
-          {{ user.user_metadata.pseudo }}
+          <strong data-t="ACCOUNT_PAGE.INFO_SECTION.USERNAME">Username:</strong
+          ><span> </span>{{ user.user_metadata.pseudo }}
         </p>
-      </div>
+      </section>
 
-      <div class="password-section">
+      <section class="password-section">
         <h2 data-t="ACCOUNT_PAGE.PASSWORD_SECTION.TITLE">Change Password</h2>
         <form action="{{ url_for('auth.account') }}" method="post">
           <input type="hidden" name="action" value="change_password" />
@@ -87,9 +91,9 @@
             Update Password
           </button>
         </form>
-      </div>
+      </section>
 
-      <div class="delete-section">
+      <section class="delete-section">
         <h2 data-t="ACCOUNT_PAGE.DELETE_SECTION.TITLE">Delete Account</h2>
         <p data-t="ACCOUNT_PAGE.DELETE_SECTION.WARNING">
           ⚠️ This action is irreversible. All your data, including your family
@@ -112,7 +116,7 @@
             Delete My Account
           </button>
         </form>
-      </div>
+      </section>
 
       <div class="actions">
         <a
@@ -127,18 +131,15 @@
 
     <div class="modal-overlay" id="deleteModal">
       <div class="modal">
-        <div class="modal-header">
-          <div class="modal-icon">⚠️</div>
-          <div class="modal-title" data-t="ACCOUNT_PAGE.DELETE_MODAL.TITLE">
-            Delete Account?
-          </div>
-        </div>
-        <div class="modal-body" data-t="ACCOUNT_PAGE.DELETE_MODAL.BODY">
+        <h3 class="modal-title" data-t="ACCOUNT_PAGE.DELETE_MODAL.TITLE">
+          Delete Account?
+        </h3>
+        <p class="modal-body" data-t="ACCOUNT_PAGE.DELETE_MODAL.BODY">
           Are you <strong>absolutely sure</strong> you want to permanently
-          delete your account? <br /><br />
-          This action <strong>cannot be undone</strong>. All your data,
-          including your family trees, will be permanently deleted.
-        </div>
+          delete your account? This action <strong>cannot be undone</strong>.
+          All your data, including your family trees, will be permanently
+          deleted.
+        </p>
         <div class="modal-actions">
           <button
             data-t="FORM.CANCEL"

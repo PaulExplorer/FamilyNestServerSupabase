@@ -212,7 +212,8 @@
       "CTA_VIEW_CODE": "Code ansehen",
       "DEMO_HINT": "Die Demo ist gleich nebenan →",
       "FULLSCREEN_TITLE": "Vollbild",
-      "FULLSCREEN_EXIT": "Vollbild verlassen"
+      "FULLSCREEN_EXIT": "Vollbild verlassen",
+      "OPEN_IN_NEW_TAB": "In neuem Tab öffnen"
     },
     "CONTEXT": {
       "TITLE": "Ein Open-Source- und kollaboratives Projekt",
@@ -284,6 +285,8 @@
   },
   "LOGIN_PAGE": {
     "TITLE": "Anmeldung / Registrierung - FamilyNest",
+    "SHOW_PASSWORD": "Anzeigen",
+    "HIDE_PASSWORD": "Verbergen",
     "ILLUSTRATION": {
       "TITLE": "Verwalten Sie Ihren Stammbaum",
       "SUBTITLE": "Organisieren, visualisieren und teilen Sie Ihre Stammbäume in einer kollaborativen Umgebung.",

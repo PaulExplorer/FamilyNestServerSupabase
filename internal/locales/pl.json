@@ -212,7 +212,8 @@
       "CTA_VIEW_CODE": "Zobacz Kod",
       "DEMO_HINT": "Demo jest tuż obok →",
       "FULLSCREEN_TITLE": "Pełny Ekran",
-      "FULLSCREEN_EXIT": "Wyjdź z Pełnego Ekranu"
+      "FULLSCREEN_EXIT": "Wyjdź z Pełnego Ekranu",
+      "OPEN_IN_NEW_TAB": "Otwórz w nowej karcie"
     },
     "CONTEXT": {
       "TITLE": "Projekt Open Source i Współpracujący",
@@ -284,6 +285,8 @@
   },
   "LOGIN_PAGE": {
     "TITLE": "Logowanie / Rejestracja - FamilyNest",
+    "SHOW_PASSWORD": "Pokaż",
+    "HIDE_PASSWORD": "Ukryj",
     "ILLUSTRATION": {
       "TITLE": "Zarządzaj swoim drzewem genealogicznym",
       "SUBTITLE": "Organizuj, wizualizuj i udostępniaj swoje drzewa genealogiczne w środowisku współpracy.",

@@ -20,7 +20,12 @@
       FamilyNest - Your collaborative family tree
     </title>
     <link rel="icon" href="/favicon.ico" />
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/static/styles/landing.css" />
     <script defer src="/static/scripts/translation.js"></script>
     <script>
@@ -30,244 +35,235 @@
     </script>
   </head>
   <body>
-    <!-- Header -->
-    <header>
-      <div class="container">
-        <div class="header-content">
-          <div class="logo">🌳 FamilyNest</div>
-          <nav class="nav-links">
-            <a href="#demo" data-t="LANDING_PAGE.HEADER.DEMO">Demo</a>
-            <a href="#features" data-t="LANDING_PAGE.HEADER.FEATURES"
-              >Features</a
-            >
-            <a href="#opensource" data-t="LANDING_PAGE.HEADER.OPEN_SOURCE"
-              >Open Source</a
-            >
-            <a
-              href="/login"
-              class="btn-nav-login"
-              data-t="LANDING_PAGE.HEADER.LOGIN"
-              >Log In</a
-            >
-          </nav>
-        </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/"
+          ><img
+            class="brand-icon"
+            src="/static/images/icons/family_history_24dp_FFF_FILL1_wght700_GRAD0_opsz24.svg"
+            alt=""
+          />FamilyNest</a
+        >
+        <nav class="nav-links">
+          <a href="#demo" data-t="LANDING_PAGE.HEADER.DEMO">Demo</a>
+          <a href="#features" data-t="LANDING_PAGE.HEADER.FEATURES"
+            >Features</a
+          >
+          <a href="#opensource" data-t="LANDING_PAGE.HEADER.OPEN_SOURCE"
+            >Open Source</a
+          >
+          <a href="/login" data-t="LANDING_PAGE.HEADER.LOGIN">Log In</a>
+        </nav>
       </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="demo">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-left">
-            <h1>FamilyNest</h1>
-            <h2 data-t="LANDING_PAGE.HERO.TITLE">
-              Create your collaborative family tree
-            </h2>
-            <p class="tagline" data-t="LANDING_PAGE.HERO.TAGLINE">
-              An open-source project for you and your family. Free, simple, and
-              completely under your control.
-            </p>
+    <main>
+      <!-- Présentation et démo -->
+      <section class="hero" id="demo">
+        <div class="container">
+          <h1>FamilyNest</h1>
+          <h2 data-t="LANDING_PAGE.HERO.TITLE">
+            Create your collaborative family tree
+          </h2>
+          <p class="hero-text" data-t="LANDING_PAGE.HERO.TAGLINE">
+            An open-source project for you and your family. Free, simple, and
+            completely under your control.
+          </p>
 
-            <div class="badges">
-              <span
-                class="badge success"
-                data-t="LANDING_PAGE.HERO.BADGE_OPEN_SOURCE"
-                >🌱 Open Source</span
-              >
-              <span class="badge success" data-t="LANDING_PAGE.HERO.BADGE_FREE"
-                >💰 100% Free</span
-              >
-              <span
-                class="badge success"
-                data-t="LANDING_PAGE.HERO.BADGE_SELF_HOSTABLE"
-                >🔒 Self-hostable</span
-              >
-              <span
-                class="badge success"
-                data-t="LANDING_PAGE.HERO.BADGE_COLLABORATIVE"
-                >👨‍👩‍👧‍👦 Collaborative</span
-              >
-            </div>
-
-            <div class="cta-buttons">
-              <a
-                href="/login"
-                class="btn btn-primary"
-                data-t="LANDING_PAGE.HERO.CTA_GET_STARTED"
-                >Get Started</a
-              >
-              <a
-                href="https://github.com/PaulExplorer/FamilyNestWeb"
-                target="_blank"
-                class="btn btn-secondary"
-                data-t="LANDING_PAGE.HERO.CTA_VIEW_CODE"
-                >View Code</a
-              >
-            </div>
-            <p class="demo-hint" data-t="LANDING_PAGE.HERO.DEMO_HINT">
-              The demo is right next door →
-            </p>
+          <div class="cta-buttons">
+            <a
+              href="/login"
+              class="btn btn-primary"
+              data-t="LANDING_PAGE.HERO.CTA_GET_STARTED"
+              >Get Started</a
+            >
+            <a
+              href="https://github.com/PaulExplorer/FamilyNestWeb"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary"
+              data-t="LANDING_PAGE.HERO.CTA_VIEW_CODE"
+              >View Code</a
+            >
           </div>
 
-          <div class="hero-right">
-            <div class="demo-container" id="demoContainer">
-              <div class="demo-header">
-                <span class="demo-dot"></span>
-                <span class="demo-dot"></span>
-                <span class="demo-dot"></span>
+          <div class="demo-container" id="demoContainer">
+            <div class="demo-bar">
+              <span class="demo-label" data-t="LANDING_PAGE.HEADER.DEMO"
+                >Demo</span
+              >
+              <div class="demo-actions">
+                <a
+                  class="btn btn-small demo-open"
+                  href="/tree/{{demo_id}}"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"
+                    />
+                  </svg>
+                  <span data-t="LANDING_PAGE.HERO.OPEN_IN_NEW_TAB"
+                    >Open in new tab</span
+                  ></a
+                >
                 <button
+                  type="button"
                   class="fullscreen-btn"
                   id="fullscreenBtn"
                   title="Fullscreen"
                   data-t-title="LANDING_PAGE.HERO.FULLSCREEN_TITLE"
                 >
-                  ⛶
+                  <img
+                    id="fullscreenIcon"
+                    src="/static/images/icons/open_in_full_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+                    alt=""
+                  />
+                  <span
+                    id="fullscreenLabel"
+                    data-t="LANDING_PAGE.HERO.FULLSCREEN_TITLE"
+                    >Fullscreen</span
+                  >
                 </button>
               </div>
-              <div class="demo-wrapper">
-                <iframe
-                  src="/tree/{{demo_id}}"
-                  id="demoIframe"
-                  class="demo-iframe"
-                  title="Demo Iframe"
-                  frameborder="0"
-                ></iframe>
-              </div>
+            </div>
+            <iframe
+              src="/tree/{{demo_id}}"
+              id="demoIframe"
+              class="demo-iframe"
+              title="FamilyNest demo"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contexte -->
+      <section>
+        <div class="container">
+          <h2 class="section-title" data-t="LANDING_PAGE.CONTEXT.TITLE">
+            An Open Source and Collaborative Project
+          </h2>
+          <div class="columns">
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.CONTEXT.MODULAR_TITLE">
+                Modular Architecture
+              </h3>
+              <p data-t="LANDING_PAGE.CONTEXT.MODULAR_TEXT">
+                A full-stack development demonstration: modular architecture,
+                authentication management, and real-time collaboration with a
+                database.
+              </p>
+            </div>
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.CONTEXT.COLLABORATION_TITLE">
+                Collaboration and Sharing
+              </h3>
+              <p data-t="LANDING_PAGE.CONTEXT.COLLABORATION_TEXT">
+                A tool designed to allow multiple users to create and share
+                family trees collaboratively and securely.
+              </p>
+            </div>
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.CONTEXT.COMMUNITY_TITLE">
+                For the Community
+              </h3>
+              <p data-t="LANDING_PAGE.CONTEXT.COMMUNITY_TEXT">
+                An open-source example of a complete web application: modular
+                front-end and backend with Supabase. Use it, modify it, and
+                contribute to its improvement.
+              </p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Context Section -->
-    <section>
-      <div class="container">
-        <h2 class="section-title" data-t="LANDING_PAGE.CONTEXT.TITLE">
-          An Open Source and Collaborative Project
-        </h2>
-        <div class="context-grid">
-          <div class="context-card">
-            <div class="context-icon">💼</div>
-            <h3 data-t="LANDING_PAGE.CONTEXT.MODULAR_TITLE">
-              Modular Architecture
-            </h3>
-            <p data-t="LANDING_PAGE.CONTEXT.MODULAR_TEXT">
-              A full-stack development demonstration: modular architecture,
-              authentication management, and real-time collaboration with a
-              database.
-            </p>
-          </div>
-          <div class="context-card">
-            <div class="context-icon">👨‍👩‍👧‍👦</div>
-            <h3 data-t="LANDING_PAGE.CONTEXT.COLLABORATION_TITLE">
-              Collaboration and Sharing
-            </h3>
-            <p data-t="LANDING_PAGE.CONTEXT.COLLABORATION_TEXT">
-              A tool designed to allow multiple users to create and share family
-              trees collaboratively and securely.
-            </p>
-          </div>
-          <div class="context-card">
-            <div class="context-icon">🌐</div>
-            <h3 data-t="LANDING_PAGE.CONTEXT.COMMUNITY_TITLE">
-              For the Community
-            </h3>
-            <p data-t="LANDING_PAGE.CONTEXT.COMMUNITY_TEXT">
-              An open-source example of a complete web application: modular
-              front-end and backend with Supabase. Use it, modify it, and
-              contribute to its improvement.
-            </p>
+      <!-- Fonctionnalités -->
+      <section id="features">
+        <div class="container">
+          <h2 class="section-title" data-t="LANDING_PAGE.FEATURES.TITLE">
+            What you can do
+          </h2>
+          <div class="columns">
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.FEATURES.CREATE_TREES_TITLE">
+                Create family trees
+              </h3>
+              <ul>
+                <li data-t="LANDING_PAGE.FEATURES.CREATE_TREES_ITEM_1">
+                  Add people
+                </li>
+                <li data-t="LANDING_PAGE.FEATURES.CREATE_TREES_ITEM_2">
+                  Define relationships
+                </li>
+                <li data-t="LANDING_PAGE.FEATURES.CREATE_TREES_ITEM_3">
+                  Intuitive visual interface
+                </li>
+              </ul>
+            </div>
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.FEATURES.COLLABORATE_TITLE">
+                Collaborate with family
+              </h3>
+              <ul>
+                <li data-t="LANDING_PAGE.FEATURES.COLLABORATE_ITEM_1">
+                  Invite members
+                </li>
+                <li data-t="LANDING_PAGE.FEATURES.COLLABORATE_ITEM_2">
+                  Role management
+                </li>
+                <li data-t="LANDING_PAGE.FEATURES.COLLABORATE_ITEM_3">
+                  Owner, editor, viewer
+                </li>
+              </ul>
+            </div>
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.FEATURES.STORE_MEMORIES_TITLE">
+                Store memories
+              </h3>
+              <ul>
+                <li data-t="LANDING_PAGE.FEATURES.STORE_MEMORIES_ITEM_1">
+                  Add photos
+                </li>
+                <li data-t="LANDING_PAGE.FEATURES.STORE_MEMORIES_ITEM_2">
+                  Share documents
+                </li>
+                <li data-t="LANDING_PAGE.FEATURES.STORE_MEMORIES_ITEM_3">
+                  Centralize your archives
+                </li>
+              </ul>
+            </div>
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.FEATURES.STAY_IN_CONTROL_TITLE">
+                Stay in control
+              </h3>
+              <ul>
+                <li data-t="LANDING_PAGE.FEATURES.STAY_IN_CONTROL_ITEM_1">
+                  Self-host the project
+                </li>
+                <li data-t="LANDING_PAGE.FEATURES.STAY_IN_CONTROL_ITEM_2">
+                  Your data remains yours
+                </li>
+                <li data-t="LANDING_PAGE.FEATURES.STAY_IN_CONTROL_ITEM_3">
+                  Source code available
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Features Section -->
-    <section class="section-alternate" id="features">
-      <div class="container">
-        <h2 class="section-title" data-t="LANDING_PAGE.FEATURES.TITLE">
-          What you can do
-        </h2>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">🌳</div>
-            <h3 data-t="LANDING_PAGE.FEATURES.CREATE_TREES_TITLE">
-              Create family trees
-            </h3>
-            <ul>
-              <li data-t="LANDING_PAGE.FEATURES.CREATE_TREES_ITEM_1">
-                Add people
-              </li>
-              <li data-t="LANDING_PAGE.FEATURES.CREATE_TREES_ITEM_2">
-                Define relationships
-              </li>
-              <li data-t="LANDING_PAGE.FEATURES.CREATE_TREES_ITEM_3">
-                Intuitive visual interface
-              </li>
-            </ul>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🤝</div>
-            <h3 data-t="LANDING_PAGE.FEATURES.COLLABORATE_TITLE">
-              Collaborate with family
-            </h3>
-            <ul>
-              <li data-t="LANDING_PAGE.FEATURES.COLLABORATE_ITEM_1">
-                Invite members
-              </li>
-              <li data-t="LANDING_PAGE.FEATURES.COLLABORATE_ITEM_2">
-                Role management
-              </li>
-              <li data-t="LANDING_PAGE.FEATURES.COLLABORATE_ITEM_3">
-                Owner, editor, viewer
-              </li>
-            </ul>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">📸</div>
-            <h3 data-t="LANDING_PAGE.FEATURES.STORE_MEMORIES_TITLE">
-              Store memories
-            </h3>
-            <ul>
-              <li data-t="LANDING_PAGE.FEATURES.STORE_MEMORIES_ITEM_1">
-                Add photos
-              </li>
-              <li data-t="LANDING_PAGE.FEATURES.STORE_MEMORIES_ITEM_2">
-                Share documents
-              </li>
-              <li data-t="LANDING_PAGE.FEATURES.STORE_MEMORIES_ITEM_3">
-                Centralize your archives
-              </li>
-            </ul>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🔐</div>
-            <h3 data-t="LANDING_PAGE.FEATURES.STAY_IN_CONTROL_TITLE">
-              Stay in control
-            </h3>
-            <ul>
-              <li data-t="LANDING_PAGE.FEATURES.STAY_IN_CONTROL_ITEM_1">
-                Self-host the project
-              </li>
-              <li data-t="LANDING_PAGE.FEATURES.STAY_IN_CONTROL_ITEM_2">
-                Your data remains yours
-              </li>
-              <li data-t="LANDING_PAGE.FEATURES.STAY_IN_CONTROL_ITEM_3">
-                Source code available
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture Section -->
-    <section>
-      <div class="container">
-        <h2 class="section-title" data-t="LANDING_PAGE.ARCHITECTURE.TITLE">
-          How does it work?
-        </h2>
-        <div class="architecture">
+      <!-- Architecture -->
+      <section>
+        <div class="container">
+          <h2 class="section-title" data-t="LANDING_PAGE.ARCHITECTURE.TITLE">
+            How does it work?
+          </h2>
           <div class="architecture-flow">
             <div class="arch-box">
               <h4 data-t="LANDING_PAGE.ARCHITECTURE.FRONTEND_TITLE">
@@ -277,8 +273,8 @@
                 Tree editing interface (separate project)
               </p>
             </div>
-            <div class="arch-arrow">→</div>
-            <div class="arch-box highlight">
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-box">
               <h4 data-t="LANDING_PAGE.ARCHITECTURE.BACKEND_TITLE">
                 Back-end (this project)
               </h4>
@@ -286,7 +282,7 @@
                 User management, backup, multi-user (Supabase)
               </p>
             </div>
-            <div class="arch-arrow">→</div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
             <div class="arch-box">
               <h4 data-t="LANDING_PAGE.ARCHITECTURE.DATABASE_TITLE">
                 Database
@@ -296,98 +292,91 @@
               </p>
             </div>
           </div>
-          <p
-            style="
-              text-align: center;
-              margin-top: 30px;
-              color: var(--text-secondary);
-            "
-          >
-            <strong
-              data-t="LANDING_PAGE.ARCHITECTURE.MODULAR_ARCHITECTURE_TITLE"
+          <p class="architecture-note">
+            <strong data-t="LANDING_PAGE.ARCHITECTURE.MODULAR_ARCHITECTURE_TITLE"
               >Modular architecture:</strong
+            ><span> </span><span
+              data-t="LANDING_PAGE.ARCHITECTURE.MODULAR_ARCHITECTURE_TEXT"
             >
-            <span> </span>
-            <span data-t="LANDING_PAGE.ARCHITECTURE.MODULAR_ARCHITECTURE_TEXT">
               FamilyNest is an example of a backend server that you can connect
               to the front-end. It's a demonstration of a decoupled
               architecture.</span
             >
           </p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Open Source Section -->
-    <section class="section-alternate" id="opensource">
-      <div class="container">
-        <h2
-          class="section-title"
-          data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.TITLE"
-        >
-          Transparent and Open
-        </h2>
-        <div class="opensource-content">
-          <div class="opensource-col">
-            <h3 data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.SUBTITLE_OPEN_SOURCE">
-              Open Source
-            </h3>
-            <ul class="opensource-list check">
-              <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_GITHUB">
-                Source code available on GitHub
-              </li>
-              <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_LICENSE">
-                Open source license
-              </li>
-              <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_CONTRIBUTIONS">
-                Contributions welcome
-              </li>
-            </ul>
+      <!-- Open source -->
+      <section id="opensource">
+        <div class="container">
+          <h2
+            class="section-title"
+            data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.TITLE"
+          >
+            Transparent and Open
+          </h2>
+          <div class="columns">
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.SUBTITLE_OPEN_SOURCE">
+                Open Source
+              </h3>
+              <ul>
+                <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_GITHUB">
+                  Source code available on GitHub
+                </li>
+                <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_LICENSE">
+                  Open source license
+                </li>
+                <li
+                  data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_CONTRIBUTIONS"
+                >
+                  Contributions welcome
+                </li>
+              </ul>
+            </div>
+            <div class="block">
+              <h3 data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.SUBTITLE_HONESTY">
+                Honesty
+              </h3>
+              <ul>
+                <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_FREE">
+                  100% Free
+                </li>
+                <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_NO_ADS">
+                  No advertising
+                </li>
+                <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_NO_RESELLING">
+                  No data reselling
+                </li>
+                <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_NO_SUPPORT">
+                  No support guarantee (personal project)
+                </li>
+                <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_ACTIVE_DEV">
+                  In active development
+                </li>
+              </ul>
+            </div>
           </div>
-          <div class="opensource-col">
-            <h3 data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.SUBTITLE_HONESTY">
-              Honesty
-            </h3>
-            <ul class="opensource-list check">
-              <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_FREE">
-                100% Free
-              </li>
-              <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_NO_ADS">
-                No advertising
-              </li>
-              <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_NO_RESELLING">
-                No data reselling
-              </li>
-            </ul>
-            <ul class="opensource-list warn">
-              <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_NO_SUPPORT">
-                No support guarantee (personal project)
-              </li>
-              <li data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.ITEM_ACTIVE_DEV">
-                In active development
-              </li>
-            </ul>
+          <div class="important-note">
+            <strong data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.IMPORTANT_NOTE_TITLE"
+              >Important Note:</strong
+            ><span> </span><span
+              data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.IMPORTANT_NOTE_TEXT"
+            >
+              This site is not particularly privacy-focused by default, but
+              since it is open source, you can host it yourself to have full
+              control over your data.</span
+            >
           </div>
         </div>
-        <div class="important-note">
-          <strong data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.IMPORTANT_NOTE_TITLE"
-            >Important Note:</strong
-          >
-          <span> </span>
-          <span data-t="LANDING_PAGE.OPEN_SOURCE_SECTION.IMPORTANT_NOTE_TEXT">
-            This site is not particularly privacy-focused by default, but since
-            it is open source, you can host it yourself to have full control
-            over your data.</span
-          >
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CTA Final -->
-    <section>
-      <div class="container">
-        <div class="cta-final">
-          <h2 data-t="LANDING_PAGE.FINAL_CTA.TITLE">Ready to explore?</h2>
+      <!-- Appel final -->
+      <section>
+        <div class="container cta-final">
+          <h2 class="section-title" data-t="LANDING_PAGE.FINAL_CTA.TITLE">
+            Ready to explore?
+          </h2>
           <p data-t="LANDING_PAGE.FINAL_CTA.SUBTITLE">
             The code is open, and you can start building your tree now.
           </p>
@@ -407,24 +396,25 @@
             <a
               href="https://github.com/PaulExplorer/FamilyNestWeb"
               target="_blank"
+              rel="noopener"
               class="btn btn-secondary"
               data-t="LANDING_PAGE.FOOTER.SOURCE_CODE"
               >Source code</a
             >
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- Footer -->
     <footer>
       <div class="container">
         <div class="footer-content">
-          <div class="footer-logo">🌳 FamilyNest</div>
-          <div class="footer-links">
+          <span class="footer-logo">FamilyNest</span>
+          <nav class="footer-links">
             <a
               href="https://github.com/PaulExplorer/FamilyNestServerSupabase"
               target="_blank"
+              rel="noopener"
               data-t="LANDING_PAGE.FOOTER.SOURCE_CODE"
               >Source code</a
             >
@@ -433,42 +423,42 @@
             <a href="/legal-notice" data-t="LANDING_PAGE.FOOTER.LEGAL_NOTICE"
               >Legal Notice</a
             >
-          </div>
+          </nav>
         </div>
-        <div class="footer-credit" data-t="LANDING_PAGE.FOOTER.CREDIT">
+        <p class="footer-credit" data-t="LANDING_PAGE.FOOTER.CREDIT">
           Open source and non-commercial project © 2024-2025 FamilyNest
-        </div>
+        </p>
       </div>
     </footer>
 
     <script>
       const fullscreenBtn = document.getElementById("fullscreenBtn");
+      const fullscreenLabel = document.getElementById("fullscreenLabel");
+      const fullscreenIcon = document.getElementById("fullscreenIcon");
       const demoContainer = document.getElementById("demoContainer");
-      const demoIframe = document.getElementById("demoIframe");
+
+      function setFullscreenLabel(isFullscreen) {
+        const key = isFullscreen
+          ? "LANDING_PAGE.HERO.FULLSCREEN_EXIT"
+          : "LANDING_PAGE.HERO.FULLSCREEN_TITLE";
+        const label =
+          typeof translate === "function" ? translate(key) : key;
+        fullscreenLabel.textContent = label;
+        fullscreenBtn.title = label;
+        fullscreenIcon.src = isFullscreen
+          ? "/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+          : "/static/images/icons/open_in_full_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg";
+      }
 
       fullscreenBtn.addEventListener("click", function () {
-        if (!demoContainer.classList.contains("fullscreen")) {
-          demoContainer.classList.add("fullscreen");
-          fullscreenBtn.textContent = "✕";
-          fullscreenBtn.title = fullscreenBtn.title = translate(
-            "LANDING_PAGE.HERO.FULLSCREEN_EXIT"
-          );
-        } else {
-          demoContainer.classList.remove("fullscreen");
-          fullscreenBtn.textContent = "⛶";
-          fullscreenBtn.title = translate("LANDING_PAGE.HERO.FULLSCREEN_TITLE");
-        }
+        const isFullscreen = demoContainer.classList.toggle("fullscreen");
+        setFullscreenLabel(isFullscreen);
       });
 
       document.addEventListener("keydown", function (e) {
-        if (
-          e.key === "Escape" &&
-          demoContainer.classList.contains("fullscreen")
-        ) {
+        if (e.key === "Escape" && demoContainer.classList.contains("fullscreen")) {
           demoContainer.classList.remove("fullscreen");
-          fullscreenBtn.textContent = "⛶";
-          fullscreenBtn.title = translate("LANDING_PAGE.HERO.FULLSCREEN_TITLE");
-          demoIframe.style.height = "400px";
+          setFullscreenLabel(false);
         }
       });
     </script>

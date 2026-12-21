@@ -3,17 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-t="LOGIN_PAGE.TITLE">Login / Signup - FamilyNest</title>    <meta
+    <title data-t="LOGIN_PAGE.TITLE">Login / Signup - FamilyNest</title>
+    <meta
       name="description"
       content="Login or sign up to FamilyNest to create and manage your collaborative family trees. Open-source, free, and self-hostable."
     />
     <link rel="icon" href="/favicon.ico" />
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/static/styles/login.css" />
-    <script
-      defer
-      src="/static/scripts/translation.js"
-    ></script>
+    <script defer src="/static/scripts/translation.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         initTranslations(getBestLanguage());
@@ -22,79 +25,98 @@
   </head>
   <body>
     <div class="login-container">
-      <div class="illustration-panel">
-        <div class="app-logo">
-          <span class="app-icon">🌳</span>
-          <div>FamilyNest</div>
-        </div>
-        <div class="app-message">
-          <h2 data-t="LOGIN_PAGE.ILLUSTRATION.TITLE">
-            Manage your family tree
-          </h2>
-          <p data-t="LOGIN_PAGE.ILLUSTRATION.SUBTITLE">
-            Organize, visualize, and share your family trees in a collaborative
-            environment.
-          </p>
-        </div>
-        <div class="feature-badges">
-          <div class="feature-badge">
-            👨‍👩‍👧‍👦
-            <span data-t="LOGIN_PAGE.ILLUSTRATION.BADGE_COLLABORATION"
-              >Real-time collaboration</span
-            >
-          </div>
-          <div class="feature-badge">
-            🌐
-            <span data-t="LOGIN_PAGE.ILLUSTRATION.BADGE_SHARING"
-              >Easy sharing</span
-            >
-          </div>
-          <div class="feature-badge">
-            🖥️
-            <span data-t="LOGIN_PAGE.ILLUSTRATION.BADGE_OPEN_SOURCE"
-              >Open Source</span
-            >
-          </div>
-        </div>
-      </div>
-      <div class="form-panel">
-        <div class="form-switcher">
-          {% if signup %}
-          <div class="form-tab" data-tab="login" data-t="LOGIN_PAGE.TABS.LOGIN">Login</div>
-          <div class="form-tab active" data-tab="signup" data-t="LOGIN_PAGE.TABS.SIGNUP">Signup</div>
-          {% else %}
-          <div class="form-tab active" data-tab="login" data-t="LOGIN_PAGE.TABS.LOGIN">Login</div>
-          <div class="form-tab" data-tab="signup" data-t="LOGIN_PAGE.TABS.SIGNUP">Signup</div>
-          {% endif %}
-        </div>
+      <a class="brand" href="/"
+        ><img
+          class="brand-icon"
+          src="/static/images/icons/family_history_24dp_FFF_FILL1_wght700_GRAD0_opsz24.svg"
+          alt=""
+        />FamilyNest</a
+      >
+
+      <div class="form-switcher">
         {% if signup %}
-        <div id="login-form" class="form-container">
+        <div class="form-tab" data-tab="login" data-t="LOGIN_PAGE.TABS.LOGIN">
+          Login
+        </div>
+        <div
+          class="form-tab active"
+          data-tab="signup"
+          data-t="LOGIN_PAGE.TABS.SIGNUP"
+        >
+          Signup
+        </div>
+        {% else %}
+        <div
+          class="form-tab active"
+          data-tab="login"
+          data-t="LOGIN_PAGE.TABS.LOGIN"
+        >
+          Login
+        </div>
+        <div class="form-tab" data-tab="signup" data-t="LOGIN_PAGE.TABS.SIGNUP">
+          Signup
+        </div>
+        {% endif %}
+      </div>
+
+      {% if signup %}
+      <div id="login-form" class="form-container">
         {% else %}
         <div id="login-form" class="form-container active">
-        {% endif %}
-          <h2 class="form-title" data-t="LOGIN_PAGE.LOGIN_FORM.TITLE">Login to your account</h2>
+          {% endif %}
+          <h2 class="form-title" data-t="LOGIN_PAGE.LOGIN_FORM.TITLE">
+            Login to your account
+          </h2>
           <p class="form-subtitle" data-t="LOGIN_PAGE.LOGIN_FORM.SUBTITLE">
             Please enter your credentials to access your space and start
             exploring your family tree.
           </p>
           {% if error %}
-          <div class="error"><i>❌</i> <span data-t="{{error_t}}">{{ error }}</span></div>
+          <div class="error">
+            <span data-t="{{error_t}}">{{ error }}</span>
+          </div>
           {% endif %} {% if message %}
-          <div class="message"><i>✅</i> <span data-t="{{message_t}}">{{ message }}</span></div>
+          <div class="message">
+            <span data-t="{{message_t}}">{{ message }}</span>
+          </div>
           {% endif %}
           <form action="{{ url_for('auth.login') }}" method="POST" id="loginForm">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-            <div class="input-group">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <div class="field">
+              <label
+                class="field-label"
+                for="loginEmail"
+                data-t="LOGIN_PAGE.LOGIN_FORM.EMAIL_PLACEHOLDER"
+                >Email</label
+              >
               <input
                 type="email"
                 name="email"
+                id="loginEmail"
                 autocomplete="email"
                 data-t-placeholder="LOGIN_PAGE.LOGIN_FORM.EMAIL_PLACEHOLDER"
                 required
               />
-              <span class="input-icon">✉️</span>
             </div>
-            <div class="input-group">
+            <div class="field">
+              <div class="field-head">
+                <label
+                  class="field-label"
+                  for="loginPassword"
+                  data-t="LOGIN_PAGE.LOGIN_FORM.PASSWORD_PLACEHOLDER"
+                  >Password</label
+                >
+                <button
+                  type="button"
+                  class="password-toggle"
+                  id="loginToggle"
+                  aria-controls="loginPassword"
+                  aria-pressed="false"
+                  data-t="LOGIN_PAGE.SHOW_PASSWORD"
+                >
+                  Show
+                </button>
+              </div>
               <input
                 type="password"
                 name="password"
@@ -103,118 +125,248 @@
                 data-t-placeholder="LOGIN_PAGE.LOGIN_FORM.PASSWORD_PLACEHOLDER"
                 required
               />
-              <span class="password-toggle" id="loginToggle">👁️</span>
             </div>
             <div class="forgot-password-link">
-              <a href="#" id="forgotPasswordLink" data-t="LOGIN_PAGE.LOGIN_FORM.FORGOT_PASSWORD">Forgot password?</a>
+              <a
+                href="#"
+                id="forgotPasswordLink"
+                data-t="LOGIN_PAGE.LOGIN_FORM.FORGOT_PASSWORD"
+                >Forgot password?</a
+              >
             </div>
-            <button type="submit" class="btn-submit" data-t="LOGIN_PAGE.LOGIN_FORM.SUBMIT_BUTTON">Log In</button>
+            <button
+              type="submit"
+              class="btn-submit"
+              data-t="LOGIN_PAGE.LOGIN_FORM.SUBMIT_BUTTON"
+            >
+              Log In
+            </button>
           </form>
-          <button type="button" class="btn-submit btn-signup" id="goToSignup" data-t="LOGIN_PAGE.LOGIN_FORM.GO_TO_SIGNUP">
+          <button
+            type="button"
+            class="btn-submit btn-signup"
+            id="goToSignup"
+            data-t="LOGIN_PAGE.LOGIN_FORM.GO_TO_SIGNUP"
+          >
             Create a new account
           </button>
         </div>
 
         <div id="forgot-password-form" class="form-container">
-            <h2 class="form-title" data-t="LOGIN_PAGE.FORGOT_PASSWORD_FORM.TITLE">Reset password</h2>
-            <p class="form-subtitle" data-t="LOGIN_PAGE.FORGOT_PASSWORD_FORM.SUBTITLE">
-                Enter your email to receive a reset link.
-            </p>
-            <form action="{{ url_for('auth.request_password_reset') }}" method="POST" id="forgotPasswordForm">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                <div class="input-group">
-                    <input type="email" name="email" autocomplete="email" data-t-placeholder="LOGIN_PAGE.LOGIN_FORM.EMAIL_PLACEHOLDER" required />
-                    <span class="input-icon">✉️</span>
-                </div>
-                <button type="submit" class="btn-submit" data-t="LOGIN_PAGE.FORGOT_PASSWORD_FORM.SUBMIT_BUTTON">Send link</button>
-            </form>
-            <button type="button" class="btn-submit btn-signup" id="backToLogin" data-t="LOGIN_PAGE.FORGOT_PASSWORD_FORM.BACK_TO_LOGIN">
-                Back to login
+          <h2 class="form-title" data-t="LOGIN_PAGE.FORGOT_PASSWORD_FORM.TITLE">
+            Reset password
+          </h2>
+          <p
+            class="form-subtitle"
+            data-t="LOGIN_PAGE.FORGOT_PASSWORD_FORM.SUBTITLE"
+          >
+            Enter your email to receive a reset link.
+          </p>
+          <form
+            action="{{ url_for('auth.request_password_reset') }}"
+            method="POST"
+            id="forgotPasswordForm"
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <div class="field">
+              <label
+                class="field-label"
+                for="forgotEmail"
+                data-t="LOGIN_PAGE.LOGIN_FORM.EMAIL_PLACEHOLDER"
+                >Email</label
+              >
+              <input
+                type="email"
+                name="email"
+                id="forgotEmail"
+                autocomplete="email"
+                data-t-placeholder="LOGIN_PAGE.LOGIN_FORM.EMAIL_PLACEHOLDER"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              class="btn-submit"
+              data-t="LOGIN_PAGE.FORGOT_PASSWORD_FORM.SUBMIT_BUTTON"
+            >
+              Send link
             </button>
+          </form>
+          <button
+            type="button"
+            class="btn-submit btn-signup"
+            id="backToLogin"
+            data-t="LOGIN_PAGE.FORGOT_PASSWORD_FORM.BACK_TO_LOGIN"
+          >
+            Back to login
+          </button>
         </div>
-
 
         {% if signup %}
         <div id="signup-form" class="form-container active">
-        {% else %}
-        <div id="signup-form" class="form-container">
-        {% endif %}
-          <h2 class="form-title" data-t="LOGIN_PAGE.SIGNUP_FORM.TITLE">Create an account</h2>
-          <p class="form-subtitle" data-t="LOGIN_PAGE.SIGNUP_FORM.SUBTITLE">
-            Join our platform to create and share your family tree with your
-            family.
-          </p>
-          <div id="signupError" class="error" style="display: none"></div>
-          <form action="{{ url_for('auth.signup') }}" method="POST" id="signupForm">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-            <div class="input-group">
-              <input type="text" name="pseudo" data-t-placeholder="LOGIN_PAGE.SIGNUP_FORM.PSEUDO_PLACEHOLDER" required />
-              <span class="input-icon">👤</span>
-            </div>
-            <div class="input-group">
-              <input type="email" name="email" data-t-placeholder="LOGIN_PAGE.LOGIN_FORM.EMAIL_PLACEHOLDER" required />
-              <span class="input-icon">✉️</span>
-            </div>
-            <div class="input-group">
+          {% else %}
+          <div id="signup-form" class="form-container">
+            {% endif %}
+            <h2 class="form-title" data-t="LOGIN_PAGE.SIGNUP_FORM.TITLE">
+              Create an account
+            </h2>
+            <p class="form-subtitle" data-t="LOGIN_PAGE.SIGNUP_FORM.SUBTITLE">
+              Join our platform to create and share your family tree with your
+              family.
+            </p>
+            <div id="signupError" class="error" style="display: none"></div>
+            <form
+              action="{{ url_for('auth.signup') }}"
+              method="POST"
+              id="signupForm"
+            >
               <input
-                type="password"
-                name="password"
-                autocomplete="new-password"
-                id="signupPassword"
-                data-t-placeholder="LOGIN_PAGE.SIGNUP_FORM.CREATE_PASSWORD_PLACEHOLDER"
-                required
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
               />
-              <span class="password-toggle" id="signupToggle">👁️</span>
-            </div>
-            <div class="input-group">
-              <input
-                type="password"
-                name="confirm_password"
-                autocomplete="new-password"
-                id="signupConfirmPassword"
-                data-t-placeholder="LOGIN_PAGE.SIGNUP_FORM.CONFIRM_PASSWORD_PLACEHOLDER"
-                required
-              />
-              <span class="password-toggle" id="signupConfirmToggle">👁️</span>
-            </div>
-            <div class="terms-container">
-              <input type="checkbox" name="terms" id="terms" required />
-              <label for="terms" class="terms-label">
-                <span data-t="LOGIN_PAGE.SIGNUP_FORM.TERMS_AGREEMENT">I accept the</span>
-                <span> </span>
-                <a href="/terms-of-service" data-t="LOGIN_PAGE.SIGNUP_FORM.TERMS_LINK">Terms of Service</a> <span data-t="LOGIN_PAGE.SIGNUP_FORM.AND">and the</span>
-                <span> </span>
-                <a href="/privacy-policy" data-t="LOGIN_PAGE.SIGNUP_FORM.PRIVACY_LINK">Privacy Policy</a>
-              </label>
-            </div>
-            <button type="submit" class="btn-submit" data-t="LOGIN_PAGE.SIGNUP_FORM.SUBMIT_BUTTON">Create my account</button>
-          </form>
-          <button type="button" class="btn-submit btn-signup" id="goToLogin" data-t="LOGIN_PAGE.SIGNUP_FORM.GO_TO_LOGIN">
-            I already have an account
-          </button>
+              <div class="field">
+                <label
+                  class="field-label"
+                  for="signupPseudo"
+                  data-t="LOGIN_PAGE.SIGNUP_FORM.PSEUDO_PLACEHOLDER"
+                  >Pseudo</label
+                >
+                <input
+                  type="text"
+                  name="pseudo"
+                  id="signupPseudo"
+                  autocomplete="username"
+                  data-t-placeholder="LOGIN_PAGE.SIGNUP_FORM.PSEUDO_PLACEHOLDER"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label
+                  class="field-label"
+                  for="signupEmail"
+                  data-t="LOGIN_PAGE.LOGIN_FORM.EMAIL_PLACEHOLDER"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  name="email"
+                  id="signupEmail"
+                  autocomplete="email"
+                  data-t-placeholder="LOGIN_PAGE.LOGIN_FORM.EMAIL_PLACEHOLDER"
+                  required
+                />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label
+                    class="field-label"
+                    for="signupPassword"
+                    data-t="LOGIN_PAGE.SIGNUP_FORM.CREATE_PASSWORD_PLACEHOLDER"
+                    >Create a password</label
+                  >
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    id="signupToggle"
+                    aria-controls="signupPassword"
+                    aria-pressed="false"
+                    data-t="LOGIN_PAGE.SHOW_PASSWORD"
+                  >
+                    Show
+                  </button>
+                </div>
+                <input
+                  type="password"
+                  name="password"
+                  autocomplete="new-password"
+                  id="signupPassword"
+                  data-t-placeholder="LOGIN_PAGE.SIGNUP_FORM.CREATE_PASSWORD_PLACEHOLDER"
+                  required
+                />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label
+                    class="field-label"
+                    for="signupConfirmPassword"
+                    data-t="LOGIN_PAGE.SIGNUP_FORM.CONFIRM_PASSWORD_PLACEHOLDER"
+                    >Confirm password</label
+                  >
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    id="signupConfirmToggle"
+                    aria-controls="signupConfirmPassword"
+                    aria-pressed="false"
+                    data-t="LOGIN_PAGE.SHOW_PASSWORD"
+                  >
+                    Show
+                  </button>
+                </div>
+                <input
+                  type="password"
+                  name="confirm_password"
+                  autocomplete="new-password"
+                  id="signupConfirmPassword"
+                  data-t-placeholder="LOGIN_PAGE.SIGNUP_FORM.CONFIRM_PASSWORD_PLACEHOLDER"
+                  required
+                />
+              </div>
+              <div class="terms-container">
+                <input type="checkbox" name="terms" id="terms" required />
+                <label for="terms">
+                  <span data-t="LOGIN_PAGE.SIGNUP_FORM.TERMS_AGREEMENT"
+                    >I accept the</span
+                  ><span> </span><a
+                    href="/terms-of-service"
+                    data-t="LOGIN_PAGE.SIGNUP_FORM.TERMS_LINK"
+                    >Terms of Service</a
+                  ><span> </span><span data-t="LOGIN_PAGE.SIGNUP_FORM.AND"
+                    >and the</span
+                  ><span> </span><a
+                    href="/privacy-policy"
+                    data-t="LOGIN_PAGE.SIGNUP_FORM.PRIVACY_LINK"
+                    >Privacy Policy</a
+                  >
+                </label>
+              </div>
+              <button
+                type="submit"
+                class="btn-submit"
+                data-t="LOGIN_PAGE.SIGNUP_FORM.SUBMIT_BUTTON"
+              >
+                Create my account
+              </button>
+            </form>
+            <button
+              type="button"
+              class="btn-submit btn-signup"
+              id="goToLogin"
+              data-t="LOGIN_PAGE.SIGNUP_FORM.GO_TO_LOGIN"
+            >
+              I already have an account
+            </button>
+          </div>
         </div>
-      </div>
-    </div>
 
     <script>
+      function showForm(name) {
+        document.querySelectorAll(".form-tab").forEach((tab) => {
+          tab.classList.toggle(
+            "active",
+            tab.getAttribute("data-tab") === name
+          );
+        });
+        document.querySelectorAll(".form-container").forEach((form) => {
+          form.classList.remove("active");
+        });
+        document.getElementById(`${name}-form`).classList.add("active");
+      }
+
       document.querySelectorAll(".form-tab").forEach((tab) => {
         tab.addEventListener("click", function () {
-          document.querySelectorAll(".form-tab").forEach((t) => {
-            t.classList.remove("active");
-          });
-          this.classList.add("active");
-
-          const tabName = this.getAttribute("data-tab");
-          document.querySelectorAll(".form-container").forEach((form) => {
-            form.classList.remove("active");
-          });
-          document.getElementById(`${tabName}-form`).classList.add("active");
-
-          if (tabName === 'login') {
-              document.getElementById('forgot-password-form').classList.remove('active');
-              document.getElementById('login-form').classList.add('active');
-              document.getElementById('signup-form').classList.remove('active');
-          }
+          showForm(this.getAttribute("data-tab"));
         });
       });
 
@@ -223,14 +375,12 @@
         const toggleButton = document.getElementById(toggleId);
 
         toggleButton.addEventListener("click", function () {
-          if (passwordInput.type === "password") {
-            passwordInput.type = "text";
-            toggleButton.textContent = "👁️";
-          } else {
-            passwordInput.type = "password";
-            toggleButton.textContent = "👁️";
-          }
-
+          const show = passwordInput.type === "password";
+          passwordInput.type = show ? "text" : "password";
+          toggleButton.textContent = translate(
+            show ? "LOGIN_PAGE.HIDE_PASSWORD" : "LOGIN_PAGE.SHOW_PASSWORD"
+          );
+          toggleButton.setAttribute("aria-pressed", String(show));
           passwordInput.focus();
         });
       }
@@ -242,27 +392,26 @@
       document
         .getElementById("goToSignup")
         .addEventListener("click", function () {
-          document.querySelector('[data-tab="signup"]').click();
+          showForm("signup");
         });
 
       document
         .getElementById("goToLogin")
         .addEventListener("click", function () {
-          document.querySelector('[data-tab="login"]').click();
+          showForm("login");
         });
 
-      document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+      document
+        .getElementById("forgotPasswordLink")
+        .addEventListener("click", function (e) {
           e.preventDefault();
-          document.getElementById('login-form').classList.remove('active');
-          document.getElementById('signup-form').classList.remove('active');
-          document.getElementById('forgot-password-form').classList.add('active');
-      });
+          showForm("forgot-password");
+        });
 
-      document.getElementById('backToLogin').addEventListener('click', function() {
-          document.getElementById('forgot-password-form').classList.remove('active');
-          document.getElementById('login-form').classList.add('active');
-          document.querySelector('.form-tab[data-tab="login"]').classList.add('active');
-          document.querySelector('.form-tab[data-tab="signup"]').classList.remove('active');
+      document
+        .getElementById("backToLogin")
+        .addEventListener("click", function () {
+          showForm("login");
         });
 
       document
@@ -276,10 +425,10 @@
 
           if (password !== confirmPassword) {
             event.preventDefault();
-            errorDiv.innerHTML = translate(
-              "LOGIN_PAGE.JS_MESSAGES.PASSWORDS_DONT_MATCH"
+            errorDiv.textContent = translate(
+              "LOGIN_PAGE.MESSAGES.PASSWORDS_DONT_MATCH"
             );
-            errorDiv.style.display = "flex";
+            errorDiv.style.display = "block";
           } else {
             errorDiv.style.display = "none";
           }
@@ -287,46 +436,54 @@
 
       window.addEventListener("load", function () {
         const hash = window.location.hash.substring(1);
-        if (hash) {
-          const params = new URLSearchParams(hash);
-          const accessToken = params.get("access_token");
-          const refreshToken = params.get("refresh_token");
-
-          if (accessToken && refreshToken) {
-            const loginForm = document.getElementById("login-form");
-            // Display a loading message
-            loginForm.innerHTML = `<div class="message"><i>⏳</i><span data-t="LOGIN_PAGE.JS_MESSAGES.AUTO_LOGIN_IN_PROGRESS">${translate("LOGIN_PAGE.JS_MESSAGES.AUTO_LOGIN_IN_PROGRESS")}</span></div>`;
-
-
-            fetch("/set-session", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                access_token: accessToken,
-                refresh_token: refreshToken,
-              }),
-            })
-              .then((response) => response.json())
-              .then((data) => {
-                if (data.success) {
-                  window.location.href = data.redirect_url || "/home";
-                } else {
-                  loginForm.innerHTML = translate(
-                    "LOGIN_PAGE.JS_MESSAGES.AUTO_LOGIN_FAILED",
-                    { error: data.error }
-                  );                 
-                }
-              })
-              .catch((error) => {
-                loginForm.innerHTML = translate(
-                  "LOGIN_PAGE.JS_MESSAGES.AUTO_LOGIN_ERROR",
-                  { error: error }
-                );
-              });
-          }
+        if (!hash) {
+          return;
         }
+        const params = new URLSearchParams(hash);
+        const accessToken = params.get("access_token");
+        const refreshToken = params.get("refresh_token");
+
+        if (!accessToken || !refreshToken) {
+          return;
+        }
+
+        const loginForm = document.getElementById("login-form");
+        loginForm.innerHTML = "";
+        showForm("login");
+        const message = document.createElement("div");
+        message.className = "message";
+        message.textContent = translate(
+          "LOGIN_PAGE.JS_MESSAGES.AUTO_LOGIN_IN_PROGRESS"
+        );
+        loginForm.appendChild(message);
+
+        fetch("/set-session", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.success) {
+              window.location.href = data.redirect_url || "/home";
+            } else {
+              loginForm.innerHTML = translate(
+                "LOGIN_PAGE.JS_MESSAGES.AUTO_LOGIN_FAILED",
+                { error: data.error }
+              );
+            }
+          })
+          .catch((error) => {
+            loginForm.innerHTML = translate(
+              "LOGIN_PAGE.JS_MESSAGES.AUTO_LOGIN_ERROR",
+              { error: error }
+            );
+          });
       });
     </script>
   </body>

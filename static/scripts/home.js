@@ -274,7 +274,7 @@ async function handleApiAction(url, method, body, statusElement) {
     if (response.ok) {
       statusElement.style.color = "var(--success-color)";
       statusElement.textContent =
-        data.message || translate("HOME_PAGE.API_MESSAGES.SUCCESS");
+        data.message || translate("HOME_PAGE.API_MESSAGES.SUCESS");
       setTimeout(() => window.location.reload(), 1500);
     } else {
       statusElement.style.color = "var(--danger-color)";
@@ -409,5 +409,5 @@ function generateInviteLinkFromModal(role) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initTranslations("fr");
+  initTranslations(getBestLanguage());
 });

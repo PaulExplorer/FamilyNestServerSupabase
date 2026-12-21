@@ -212,7 +212,8 @@
       "CTA_VIEW_CODE": "Ver Código",
       "DEMO_HINT": "La demo está justo al lado →",
       "FULLSCREEN_TITLE": "Pantalla Completa",
-      "FULLSCREEN_EXIT": "Salir de Pantalla Completa"
+      "FULLSCREEN_EXIT": "Salir de Pantalla Completa",
+      "OPEN_IN_NEW_TAB": "Abrir en una pestaña nueva"
     },
     "CONTEXT": {
       "TITLE": "Un Proyecto de Código Abierto y Colaborativo",
@@ -284,6 +285,8 @@
   },
   "LOGIN_PAGE": {
     "TITLE": "Inicio de Sesión / Registro - FamilyNest",
+    "SHOW_PASSWORD": "Mostrar",
+    "HIDE_PASSWORD": "Ocultar",
     "ILLUSTRATION": {
       "TITLE": "Gestiona tu árbol genealógico",
       "SUBTITLE": "Organiza, visualiza y comparte tus árboles genealógicos en un entorno colaborativo.",
